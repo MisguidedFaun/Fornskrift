@@ -24,6 +24,10 @@ Nothing needs to be installed, and the app works without internet.
 
 Fornskrift skriver svenska och engelska med runor och andra gamla skrifttecken, och läser tillbaka dem. Om du har Windows: [ladda ner Fornskrift.exe](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift.exe) och dubbelklicka på den. Annars: [ladda ner Fornskrift-browser.zip](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift-browser.zip), packa upp den och öppna `Fornskrift.html` i webbläsaren. Inget behöver installeras och appen fungerar utan internet.
 
+## Support
+
+If you like Fornskrift, you can [support it on Ko-fi](https://ko-fi.com/misguidedfaun).
+
 ## Build it yourself
 
 You need Python 3 with `fonttools`, `brotli` and `pillow`, and the Google Noto fonts in `/usr/share/fonts/truetype/noto` (`fonts-noto-core` on Debian and Ubuntu). In the `source` folder:

@@ -26,7 +26,7 @@ dialog::backdrop{background:rgba(38,40,43,.5)}
 .in{padding:20px 24px;display:flex;flex-direction:column;gap:12px}.in h1{font-size:24px;line-height:1.2;margin:0}.in .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .in .sample{font-size:38px;line-height:1.35;overflow-wrap:anywhere}.in h2{margin-bottom:3px}.in ul{margin:0;padding-left:20px}.in li{margin-bottom:5px}.in dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0}.in dt{font-weight:600}.in dd{margin:0}
 .table{display:flex;flex-wrap:wrap;gap:4px}.table span{min-width:46px;padding:2px 6px;border:1px solid var(--soft);border-radius:4px;background:var(--field);text-align:center}.table b{display:block;font-weight:400;font-size:25px;line-height:38px}.table small{color:var(--dim)}
-a{color:var(--red)}footer{font-size:13px;color:var(--dim);display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}footer button{border:0;background:none;padding:0;text-decoration:underline;color:inherit}
+a{color:var(--red)}footer{font-size:13px;color:var(--dim);display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}footer button{border:0;background:none;padding:0;text-decoration:underline;color:inherit}footer a{color:inherit}
 </style></head><body><main>
 <div class="row"><label><span data-t="lang"></span> <select id="lang"><option value="sv">Svenska</option><option value="en">English</option></select></label>
 <label><span data-t="script"></span> <select id="set"></select></label><button id="info"></button>
@@ -40,17 +40,17 @@ a{color:var(--red)}footer{font-size:13px;color:var(--dim);display:flex;gap:4px 1
 <textarea id="signs" class="s" spellcheck="false" dir="auto"></textarea>
 <div class="row" id="keys"></div>
 <p id="status" class="dim" role="status"></p>
-<footer><span>@NAME@ 2.1 · <span data-t="made"></span> MisguidedFaun · © 2026 MisguidedFaun · <span data-t="date"></span></span><button id="about" data-t="about"></button></footer>
+<footer><span>@NAME@ 2.2 · <span data-t="made"></span> MisguidedFaun · © 2026 MisguidedFaun · <span data-t="date"></span></span><button id="about" data-t="about"></button><a href="https://ko-fi.com/misguidedfaun" target="_blank" rel="noopener" data-t="support"></a></footer>
 </main><dialog id="dlg" aria-labelledby="dt"><div class="in" id="dlgin"></div></dialog>
 <script>
 const SCRIPTS=@SCRIPTS@;
 @ENGINE@
 const DATA={en:"@EN@",sv:"@SV@"};
-const T={sv:{lang:'Språk',script:'Skrift',between:'Mellan orden',text:'Text',copy:'Kopiera',clear:'Rensa',png:'Spara som bild',theme:'Utseende',auto:'Som datorn',light:'Ljust',dark:'Mörkt',made:'Skapad av',date:'26 december 2026',about:'Om appen',
+const T={sv:{lang:'Språk',script:'Skrift',between:'Mellan orden',text:'Text',copy:'Kopiera',clear:'Rensa',png:'Spara som bild',theme:'Utseende',auto:'Som datorn',light:'Ljust',dark:'Mörkt',made:'Skapad av',date:'26 december 2026',about:'Om appen',support:'Stöd Fornskrift på Ko-fi',
  space:'Mellanslag',dot:'Punkt ᛫',two:'Två punkter ᛬',runes:'Runor',other:'Andra skrifter',info:'Om skriften',start:'Skriv i valfri ruta så följer den andra med. Klicka på ett tecken för att infoga det.',
  readings:'Andra läsningar:',more:n=>'+'+n+' till',copied:'Kopierat.',switched:n=>'Bytte till '+n+', som passar tecknen bättre.',when:'Tid',where:'Plats',history:'Historia',facts:'Kuriosa',how:'Så gör appen',table:'Teckentabell',link:'Läs mer på Wikipedia',link2:'Läs mer på Wikipedia (engelska)',close:'Stäng',divider:'mellan ord',saved:'Bilden sparades bland dina hämtade filer.',nothing:'Skriv något först.',reading:'Läsning av ',
  aboutText:['Appen stavar om svenska och engelska med gamla skrifttecken. Den översätter inte till fornnordiska, egyptiska eller andra språk.','När du går från tecken till text jämför appen med en ordlista och föreslår det vanligaste ordet som passar. Har den gissat fel kan du byta under ”Andra läsningar”.'],credits:'Ordlistor: wordfreq av Robyn Speer (CC BY-SA 4.0), filtrerade. Typsnitt: Google Noto (SIL Open Font License 1.1) och ett eget för de stavlösa runorna.'},
-en:{lang:'Language',script:'Script',between:'Between words',text:'Text',copy:'Copy',clear:'Clear',png:'Save as image',theme:'Appearance',auto:'Same as computer',light:'Light',dark:'Dark',made:'Made by',date:'26 December 2026',about:'About the app',
+en:{lang:'Language',script:'Script',between:'Between words',text:'Text',copy:'Copy',clear:'Clear',png:'Save as image',theme:'Appearance',auto:'Same as computer',light:'Light',dark:'Dark',made:'Made by',date:'26 December 2026',about:'About the app',support:'Support Fornskrift on Ko-fi',
  space:'Space',dot:'Dot ᛫',two:'Two dots ᛬',runes:'Runes',other:'Other scripts',info:'About this script',start:'Type in either box and the other one follows. Click a sign to insert it.',
  readings:'Other readings:',more:n=>'+'+n+' more',copied:'Copied.',switched:n=>'Switched to '+n+', which fits these signs better.',when:'Period',where:'Place',history:'History',facts:'Curiosities',how:'How the app does it',table:'Table of signs',link:'Read more on Wikipedia',link2:'Read more on Wikipedia',close:'Close',divider:'between words',saved:'The image was saved to your downloads.',nothing:'Write something first.',reading:'Reading of ',
  aboutText:['The app respells Swedish and English in old scripts. It does not translate into Old Norse, Egyptian or any other language.','When you go from signs to text, the app compares with a word list and suggests the commonest word that fits. If it guessed wrong, change it under “Other readings”.'],credits:'Word lists: wordfreq by Robyn Speer (CC BY-SA 4.0), filtered. Fonts: Google Noto (SIL Open Font License 1.1), and one of our own for the staveless runes.'}};
@@ -86,8 +86,8 @@ $('info').onclick=()=>{const t=L(),l=lang(),i=set.info[l],mine=$('signs').value.
     part(t.history,el('p',{textContent:i.history})),part(t.facts,el('ul',{},...i.facts.map(f=>el('li',{textContent:f})))),part(t.how,el('p',{textContent:set.note[l]})),
     part(t.table,el('div',{className:'table'},...Object.entries(set.back).map(([k,v])=>el('span',{},el('b',{className:'s',textContent:k}),el('small',{textContent:v}))))),
     el('a',{href:'https://'+w+'.wikipedia.org/wiki/'+(own||set.wiki.en),target:'_blank',rel:'noopener',textContent:w===l?t.link:t.link2}));};
-$('about').onclick=()=>{const t=L();open(el('div',{className:'top'},el('h1',{id:'dt',textContent:'@NAME@ 2.1'}),closer()),...t.aboutText.map(x=>el('p',{textContent:x})),
-  el('p',{textContent:t.made+' MisguidedFaun, '+t.date+'. © 2026 MisguidedFaun.'}),el('p',{className:'dim',textContent:t.credits}));};
+$('about').onclick=()=>{const t=L();open(el('div',{className:'top'},el('h1',{id:'dt',textContent:'@NAME@ 2.2'}),closer()),...t.aboutText.map(x=>el('p',{textContent:x})),
+  el('p',{textContent:t.made+' MisguidedFaun, '+t.date+'. © 2026 MisguidedFaun.'}),el('a',{href:'https://ko-fi.com/misguidedfaun',target:'_blank',rel:'noopener',textContent:t.support}),el('p',{className:'dim',textContent:t.credits}));};
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 async function picture(){const text=$('signs').value.trim();if(!text)return null;const size=set.big?84:64,pad=70,max=1500,font=size+'px Fornskrift, "Segoe UI Historic", sans-serif';
   await document.fonts.load(font,text);const c=document.createElement('canvas'),g=c.getContext('2d');g.font=font;

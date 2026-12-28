@@ -1,4 +1,4 @@
-// Fornskrift 2.1
+// Fornskrift 2.2
 // Copyright © 2026 MisguidedFaun. All rights reserved.
 // 26 December 2026
 //
@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Fornskrift, made by MisguidedFaun, 26 December 2026")]
 [assembly: AssemblyCompany("MisguidedFaun")]
 [assembly: AssemblyCopyright("© 2026 MisguidedFaun. All rights reserved.")]
-[assembly: AssemblyVersion("2.1.1.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 
 static class Launcher
 {
