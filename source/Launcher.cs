@@ -17,7 +17,7 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Fornskrift, made by MisguidedFaun, 26 December 2026")]
 [assembly: AssemblyCompany("MisguidedFaun")]
 [assembly: AssemblyCopyright("© 2026 MisguidedFaun. All rights reserved.")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.1.1.0")]
 
 static class Launcher
 {
@@ -73,7 +73,7 @@ static class Launcher
             {
                 string path = k == null ? null : k.GetValue(null) as string;
                 if (path == null) continue;
-                path = path.Trim('"');
+                path = path.Trim(new char[] { '"' });
                 if (File.Exists(path)) return path;
             }
         return null;
