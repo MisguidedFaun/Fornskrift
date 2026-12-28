@@ -16,7 +16,7 @@ Every script has a short history, some curiosities and a table of its signs. Whe
 ## Get it
 
 - **Any computer:** [download Fornskrift-browser.zip](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift-browser.zip), unzip it and open `Fornskrift.html` in a browser.
-- **Windows:** [download Fornskrift.exe](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift.exe) and double-click it. It is the same app in a window of its own, using Edge or Chrome. The program is not signed, so Windows may warn you the first time.
+- **Windows:** [download Fornskrift.exe](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift.exe) and double-click it. It is the same app, opened in your default browser. With Edge or Chrome it gets a window of its own. The program is not signed, so Windows may warn you the first time.
 
 Nothing needs to be installed, and the app works without internet.
 

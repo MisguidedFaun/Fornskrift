@@ -1,15 +1,16 @@
-// Fornskrift 2.2
+// Fornskrift 2.3
 // Copyright © 2026 MisguidedFaun. All rights reserved.
 // 26 December 2026
 //
 // The app itself is Fornskrift.html. This program carries it inside, puts it in the user's own
-// app data folder and opens it in a window of its own with Edge (or Chrome). If neither is
-// installed, it opens in the default browser.
+// app data folder and opens it with the user's default browser, so that links in the app stay in
+// that browser. Edge and Chrome can show it in a window of its own; other browsers use a tab.
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Fornskrift")]
@@ -17,12 +18,15 @@ using Microsoft.Win32;
 [assembly: AssemblyDescription("Fornskrift, made by MisguidedFaun, 26 December 2026")]
 [assembly: AssemblyCompany("MisguidedFaun")]
 [assembly: AssemblyCopyright("© 2026 MisguidedFaun. All rights reserved.")]
-[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.3.0.0")]
 
 static class Launcher
 {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern int MessageBoxW(IntPtr owner, string text, string title, uint type);
+
+    [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
+    static extern int AssocQueryStringW(uint flags, int kind, string association, string extra, StringBuilder result, ref uint length);
 
     static void Main()
     {
@@ -47,13 +51,15 @@ static class Launcher
 
     static void Open(string page)
     {
-        foreach (string browser in new string[] { "msedge.exe", "chrome.exe" })
+        // The default browser first; Edge and Chrome only matter if it is unknown or does not start.
+        foreach (string exe in new string[] { DefaultBrowser(), Find("msedge.exe"), Find("chrome.exe") })
         {
-            string exe = Find(browser);
             if (exe == null) continue;
             try
             {
-                ProcessStartInfo start = new ProcessStartInfo(exe, "--app=\"" + new Uri(page).AbsoluteUri + "\" --window-size=1060,860");
+                string name = Path.GetFileName(exe).ToLowerInvariant(), address = "\"" + new Uri(page).AbsoluteUri + "\"";
+                bool window = name == "msedge.exe" || name == "chrome.exe";
+                ProcessStartInfo start = new ProcessStartInfo(exe, window ? "--app=" + address + " --window-size=1060,860" : address);
                 start.UseShellExecute = false;
                 Process.Start(start);
                 return;
@@ -63,6 +69,20 @@ static class Launcher
         ProcessStartInfo fallback = new ProcessStartInfo(page);
         fallback.UseShellExecute = true;
         Process.Start(fallback);
+    }
+
+    // The program that Windows opens web links with, or null.
+    static string DefaultBrowser()
+    {
+        try
+        {
+            uint length = 1024;
+            StringBuilder path = new StringBuilder((int)length);
+            const int Executable = 2;
+            if (AssocQueryStringW(0, Executable, "https", "open", path, ref length) != 0) return null;
+            return File.Exists(path.ToString()) ? path.ToString() : null;
+        }
+        catch (Exception) { return null; }
     }
 
     static string Find(string browser)

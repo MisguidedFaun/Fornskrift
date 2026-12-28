@@ -40,7 +40,7 @@ a{color:var(--red)}footer{font-size:13px;color:var(--dim);display:flex;gap:4px 1
 <textarea id="signs" class="s" spellcheck="false" dir="auto"></textarea>
 <div class="row" id="keys"></div>
 <p id="status" class="dim" role="status"></p>
-<footer><span>@NAME@ 2.2 · <span data-t="made"></span> MisguidedFaun · © 2026 MisguidedFaun · <span data-t="date"></span></span><button id="about" data-t="about"></button><a href="https://ko-fi.com/misguidedfaun" target="_blank" rel="noopener" data-t="support"></a></footer>
+<footer><span>@NAME@ 2.3 · <span data-t="made"></span> MisguidedFaun · © 2026 MisguidedFaun · <span data-t="date"></span></span><button id="about" data-t="about"></button><a href="https://ko-fi.com/misguidedfaun" target="_blank" rel="noopener" data-t="support"></a></footer>
 </main><dialog id="dlg" aria-labelledby="dt"><div class="in" id="dlgin"></div></dialog>
 <script>
 const SCRIPTS=@SCRIPTS@;
@@ -86,7 +86,7 @@ $('info').onclick=()=>{const t=L(),l=lang(),i=set.info[l],mine=$('signs').value.
     part(t.history,el('p',{textContent:i.history})),part(t.facts,el('ul',{},...i.facts.map(f=>el('li',{textContent:f})))),part(t.how,el('p',{textContent:set.note[l]})),
     part(t.table,el('div',{className:'table'},...Object.entries(set.back).map(([k,v])=>el('span',{},el('b',{className:'s',textContent:k}),el('small',{textContent:v}))))),
     el('a',{href:'https://'+w+'.wikipedia.org/wiki/'+(own||set.wiki.en),target:'_blank',rel:'noopener',textContent:w===l?t.link:t.link2}));};
-$('about').onclick=()=>{const t=L();open(el('div',{className:'top'},el('h1',{id:'dt',textContent:'@NAME@ 2.2'}),closer()),...t.aboutText.map(x=>el('p',{textContent:x})),
+$('about').onclick=()=>{const t=L();open(el('div',{className:'top'},el('h1',{id:'dt',textContent:'@NAME@ 2.3'}),closer()),...t.aboutText.map(x=>el('p',{textContent:x})),
   el('p',{textContent:t.made+' MisguidedFaun, '+t.date+'. © 2026 MisguidedFaun.'}),el('a',{href:'https://ko-fi.com/misguidedfaun',target:'_blank',rel:'noopener',textContent:t.support}),el('p',{className:'dim',textContent:t.credits}));};
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 async function picture(){const text=$('signs').value.trim();if(!text)return null;const size=set.big?84:64,pad=70,max=1500,font=size+'px Fornskrift, "Segoe UI Historic", sans-serif';
