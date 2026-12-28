@@ -15,14 +15,14 @@ Every script has a short history, some curiosities and a table of its signs. Whe
 
 ## Get it
 
-- **Any computer:** download [Fornskrift.html](Fornskrift.html) and open it in a browser.
-- **Windows:** download [Fornskrift.exe](Fornskrift.exe) and double-click it. It is the same app in a window of its own, using Edge or Chrome. The program is not signed, so Windows may warn you the first time.
+- **Any computer:** [download Fornskrift-browser.zip](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift-browser.zip), unzip it and open `Fornskrift.html` in a browser.
+- **Windows:** [download Fornskrift.exe](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift.exe) and double-click it. It is the same app in a window of its own, using Edge or Chrome. The program is not signed, so Windows may warn you the first time.
 
 Nothing needs to be installed, and the app works without internet.
 
 ## På svenska
 
-Fornskrift skriver svenska och engelska med runor och andra gamla skrifttecken, och läser tillbaka dem. Ladda ner `Fornskrift.html` och öppna den i webbläsaren, eller `Fornskrift.exe` om du har Windows. Inget behöver installeras och appen fungerar utan internet.
+Fornskrift skriver svenska och engelska med runor och andra gamla skrifttecken, och läser tillbaka dem. Om du har Windows: [ladda ner Fornskrift.exe](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift.exe) och dubbelklicka på den. Annars: [ladda ner Fornskrift-browser.zip](https://github.com/MisguidedFaun/Fornskrift/raw/main/Fornskrift-browser.zip), packa upp den och öppna `Fornskrift.html` i webbläsaren. Inget behöver installeras och appen fungerar utan internet.
 
 ## Build it yourself
 
