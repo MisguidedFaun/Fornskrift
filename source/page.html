@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@NAME@</title>
+<meta name="author" content="MisguidedFaun"><meta name="copyright" content="© 2026 MisguidedFaun. All rights reserved.">
+<link rel="icon" href="data:image/png;base64,@ICON@">
+<!-- Word lists: wordfreq by Robyn Speer, CC BY-SA 4.0, filtered. Fonts: Google Noto, SIL Open Font License 1.1, subset. -->
+<style>
+@FONTS@
+:root{--bg:#ecebe7;--ink:#26282b;--dim:#5c5f62;--red:#96281b;--line:#a9a69d;--soft:#d5d2ca;--field:#fff;--panel:#fbfaf8;--hover:#f6eee8;color-scheme:light}
+:root.dark{--bg:#1d1e20;--ink:#e8e6e1;--dim:#a8a6a0;--red:#f0917f;--line:#5a5b5e;--soft:#434447;--field:#292a2d;--panel:#232427;--hover:#3a302e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;max-width:1100px;margin:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+@media(min-height:640px){main{height:100vh}}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.row label{display:flex;gap:6px;align-items:center}
+select,button{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:5px 10px;max-width:100%}
+button{cursor:pointer}button:hover{background:var(--hover)}:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#info{border-color:var(--red);color:var(--red)}
+p{margin:0}.dim{color:var(--dim)}h2{font-size:16px;margin:0}
+textarea{flex:1 1 120px;min-height:84px;width:100%;resize:none;border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--field);color:inherit;font:19px/1.4 "Segoe UI",system-ui,sans-serif}
+.s{font-family:"Fornskrift","Segoe UI Historic",sans-serif;color:var(--red)}textarea.s{font-size:29px;line-height:1.5}.big textarea.s,textarea.s.big{font-size:38px}
+textarea.lines{background-image:none;letter-spacing:.06em}
+#keys{gap:4px;max-height:142px;overflow-y:auto;padding:2px}#keys button{min-width:42px;height:50px;padding:1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#keys .s{font-size:21px;line-height:30px}#keys small{font-size:11px;line-height:14px;color:var(--dim)}
+#doubts{gap:6px;max-height:76px;overflow-y:auto}#doubts select{padding:3px 6px}
+dialog{border:1px solid var(--line);border-radius:6px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:inherit;background:var(--panel)}
+dialog::backdrop{background:rgba(38,40,43,.5)}
+.in{padding:20px 24px;display:flex;flex-direction:column;gap:12px}.in h1{font-size:24px;line-height:1.2;margin:0}.in .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.in .sample{font-size:38px;line-height:1.35;overflow-wrap:anywhere}.in h2{margin-bottom:3px}.in ul{margin:0;padding-left:20px}.in li{margin-bottom:5px}.in dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0}.in dt{font-weight:600}.in dd{margin:0}
+.table{display:flex;flex-wrap:wrap;gap:4px}.table span{min-width:46px;padding:2px 6px;border:1px solid var(--soft);border-radius:4px;background:var(--field);text-align:center}.table b{display:block;font-weight:400;font-size:25px;line-height:38px}.table small{color:var(--dim)}
+a{color:var(--red)}footer{font-size:13px;color:var(--dim);display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}footer button{border:0;background:none;padding:0;text-decoration:underline;color:inherit}
+</style></head><body><main>
+<div class="row"><label><span data-t="lang"></span> <select id="lang"><option value="sv">Svenska</option><option value="en">English</option></select></label>
+<label><span data-t="script"></span> <select id="set"></select></label><button id="info"></button>
+<label><span data-t="between"></span> <select id="sep"><option value="" id="sepspace"></option><option value="᛫" id="sepdot"></option><option value="᛬" id="septwo"></option></select></label>
+<label><span data-t="theme"></span> <select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label></div>
+<p id="note" class="dim"></p>
+<div class="row"><h2 data-t="text"></h2><button data-copy="latin" data-t="copy"></button><button data-clear="latin" data-t="clear"></button></div>
+<textarea id="latin" spellcheck="false" autofocus></textarea>
+<div class="row" id="doubts"></div>
+<div class="row"><h2 id="signhead"></h2><button data-copy="signs" data-t="copy"></button><button data-clear="signs" data-t="clear"></button><button id="png" data-t="png"></button></div>
+<textarea id="signs" class="s" spellcheck="false" dir="auto"></textarea>
+<div class="row" id="keys"></div>
+<p id="status" class="dim" role="status"></p>
+<footer><span>@NAME@ 2.1 · <span data-t="made"></span> MisguidedFaun · © 2026 MisguidedFaun · <span data-t="date"></span></span><button id="about" data-t="about"></button></footer>
+</main><dialog id="dlg" aria-labelledby="dt"><div class="in" id="dlgin"></div></dialog>
+<script>
+const SCRIPTS=@SCRIPTS@;
+@ENGINE@
+const DATA={en:"@EN@",sv:"@SV@"};
+const T={sv:{lang:'Språk',script:'Skrift',between:'Mellan orden',text:'Text',copy:'Kopiera',clear:'Rensa',png:'Spara som bild',theme:'Utseende',auto:'Som datorn',light:'Ljust',dark:'Mörkt',made:'Skapad av',date:'26 december 2026',about:'Om appen',
+ space:'Mellanslag',dot:'Punkt ᛫',two:'Två punkter ᛬',runes:'Runor',other:'Andra skrifter',info:'Om skriften',start:'Skriv i valfri ruta så följer den andra med. Klicka på ett tecken för att infoga det.',
+ readings:'Andra läsningar:',more:n=>'+'+n+' till',copied:'Kopierat.',switched:n=>'Bytte till '+n+', som passar tecknen bättre.',when:'Tid',where:'Plats',history:'Historia',facts:'Kuriosa',how:'Så gör appen',table:'Teckentabell',link:'Läs mer på Wikipedia',link2:'Läs mer på Wikipedia (engelska)',close:'Stäng',divider:'mellan ord',saved:'Bilden sparades bland dina hämtade filer.',nothing:'Skriv något först.',reading:'Läsning av ',
+ aboutText:['Appen stavar om svenska och engelska med gamla skrifttecken. Den översätter inte till fornnordiska, egyptiska eller andra språk.','När du går från tecken till text jämför appen med en ordlista och föreslår det vanligaste ordet som passar. Har den gissat fel kan du byta under ”Andra läsningar”.'],credits:'Ordlistor: wordfreq av Robyn Speer (CC BY-SA 4.0), filtrerade. Typsnitt: Google Noto (SIL Open Font License 1.1) och ett eget för de stavlösa runorna.'},
+en:{lang:'Language',script:'Script',between:'Between words',text:'Text',copy:'Copy',clear:'Clear',png:'Save as image',theme:'Appearance',auto:'Same as computer',light:'Light',dark:'Dark',made:'Made by',date:'26 December 2026',about:'About the app',
+ space:'Space',dot:'Dot ᛫',two:'Two dots ᛬',runes:'Runes',other:'Other scripts',info:'About this script',start:'Type in either box and the other one follows. Click a sign to insert it.',
+ readings:'Other readings:',more:n=>'+'+n+' more',copied:'Copied.',switched:n=>'Switched to '+n+', which fits these signs better.',when:'Period',where:'Place',history:'History',facts:'Curiosities',how:'How the app does it',table:'Table of signs',link:'Read more on Wikipedia',link2:'Read more on Wikipedia',close:'Close',divider:'between words',saved:'The image was saved to your downloads.',nothing:'Write something first.',reading:'Reading of ',
+ aboutText:['The app respells Swedish and English in old scripts. It does not translate into Old Norse, Egyptian or any other language.','When you go from signs to text, the app compares with a word list and suggests the commonest word that fits. If it guessed wrong, change it under “Other readings”.'],credits:'Word lists: wordfreq by Robyn Speer (CC BY-SA 4.0), filtered. Fonts: Google Noto (SIL Open Font License 1.1), and one of our own for the staveless runes.'}};
+const $=id=>document.getElementById(id),chosen=new Map();let set=SCRIPTS[0],source='latin',run=0;
+const lang=()=>$('lang').value,L=()=>T[lang()];
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const say=t=>$('status').textContent=t;
+const space=()=>$('sep').value||set.space||' ';
+async function load(l){if(words[l])return;const b=Uint8Array.from(atob(DATA[l]),c=>c.charCodeAt(0));
+  words[l]=(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()).split('\n');}
+function showTexts(){const t=L();document.documentElement.lang=lang();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('sepspace').textContent=t.space;$('sepdot').textContent=t.dot;$('septwo').textContent=t.two;$('info').textContent='ⓘ '+t.info;
+  $('set').replaceChildren(...['runes','other'].map(g=>{const o=el('optgroup',{label:t[g]});SCRIPTS.forEach((s,i)=>{if(s.group===g)o.append(new Option(s.name[lang()],i))});return o}));
+  $('latin').setAttribute('aria-label',t.text);showSet();say(t.start);}
+function showSet(){const t=L();$('set').value=SCRIPTS.indexOf(set);$('note').textContent=set.note[lang()];$('signhead').textContent=set.group==='runes'?t.runes:set.name[lang()];
+  $('signs').setAttribute('aria-label',set.name[lang()]);$('signs').classList.toggle('big',!!set.big);
+  const div=set.space||'᛫';
+  $('keys').replaceChildren(...[...Object.keys(set.back),div].map(k=>{const n=set.back[k]||'␣',b=el('button',{title:set.back[k]||t.divider},el('span',{className:'s',textContent:k==='\u1680'?'\u1680':k}),el('small',{textContent:n}));
+    b.setAttribute('aria-label',set.back[k]||t.divider);b.onclick=()=>{const a=$('signs');a.focus();a.setRangeText(k,a.selectionStart,a.selectionEnd,'end');source='signs';update()};return b}));}
+async function update(){const me=++run,l=lang();await load(l);if(me!==run)return;const t=L(),unsure=[];
+  if(source==='signs'){const f=detect($('signs').value,set);if(f!==set){set=f;showSet();say(t.switched(f.name[l]))}
+    $('latin').value=fromSigns($('signs').value,set,l,chosen,unsure)}
+  else $('signs').value=toSigns($('latin').value,set,l,space());
+  $('doubts').replaceChildren(...(unsure.length?[t.readings]:[]),...unsure.slice(0,14).map(u=>{const s=el('select',{});s.setAttribute('aria-label',t.reading+u.r);
+    for(const w of u.op)s.add(new Option(w,w,false,w===u.now));s.onchange=()=>{chosen.set(u.r,s.value);update()};return s}),...(unsure.length>14?[t.more(unsure.length-14)]:[]));}
+function open(...kids){$('dlgin').replaceChildren(...kids);$('dlg').showModal();$('dlg').scrollTop=0;}
+const closer=()=>{const b=el('button',{textContent:L().close});b.onclick=()=>$('dlg').close();return b};
+const part=(h,...k)=>el('section',{},el('h2',{textContent:h}),...k);
+$('info').onclick=()=>{const t=L(),l=lang(),i=set.info[l],mine=$('signs').value.trim(),own=set.wiki[l],w=l==='sv'&&!own?'en':l;
+  const sample=el('p',{className:'s sample',textContent:mine&&[...mine].length<60?mine:toSigns(l==='sv'?'fornskrift':'old writing',set,l,set.space||' ')});sample.dir='auto';
+  open(el('div',{className:'top'},el('h1',{id:'dt',textContent:set.name[l]}),closer()),sample,
+    el('dl',{},el('dt',{textContent:t.when}),el('dd',{textContent:i.when}),el('dt',{textContent:t.where}),el('dd',{textContent:i.where})),
+    part(t.history,el('p',{textContent:i.history})),part(t.facts,el('ul',{},...i.facts.map(f=>el('li',{textContent:f})))),part(t.how,el('p',{textContent:set.note[l]})),
+    part(t.table,el('div',{className:'table'},...Object.entries(set.back).map(([k,v])=>el('span',{},el('b',{className:'s',textContent:k}),el('small',{textContent:v}))))),
+    el('a',{href:'https://'+w+'.wikipedia.org/wiki/'+(own||set.wiki.en),target:'_blank',rel:'noopener',textContent:w===l?t.link:t.link2}));};
+$('about').onclick=()=>{const t=L();open(el('div',{className:'top'},el('h1',{id:'dt',textContent:'@NAME@ 2.1'}),closer()),...t.aboutText.map(x=>el('p',{textContent:x})),
+  el('p',{textContent:t.made+' MisguidedFaun, '+t.date+'. © 2026 MisguidedFaun.'}),el('p',{className:'dim',textContent:t.credits}));};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+async function picture(){const text=$('signs').value.trim();if(!text)return null;const size=set.big?84:64,pad=70,max=1500,font=size+'px Fornskrift, "Segoe UI Historic", sans-serif';
+  await document.fonts.load(font,text);const c=document.createElement('canvas'),g=c.getContext('2d');g.font=font;
+  const sp=[...text].some(isDiv)&&!text.includes(' ')?[...text].find(isDiv):' ',lines=[];
+  for(const row of text.split('\n')){let cur='';for(const w of row.split(sp)){let word=w;const next=cur?cur+sp+word:word;
+      if(g.measureText(next).width<=max){cur=next;continue}
+      if(cur)lines.push(cur);cur='';for(const ch of word){if(g.measureText(cur+ch).width>max){lines.push(cur);cur=''}cur+=ch}}
+    lines.push(cur)}
+  const w=Math.max(...lines.map(x=>g.measureText(x).width)),lh=size*1.6;c.width=Math.ceil(w+pad*2);c.height=Math.ceil(lines.length*lh+pad*2);
+  g.fillStyle='#fbfaf8';g.fillRect(0,0,c.width,c.height);g.fillStyle='#96281b';g.font=font;g.textBaseline='middle';g.direction=set.rtl?'rtl':'ltr';g.textAlign=set.rtl?'right':'left';
+  lines.forEach((x,i)=>g.fillText(x,set.rtl?c.width-pad:pad,pad+lh*(i+.5)));return c;}
+$('png').onclick=async()=>{const c=await picture();if(!c)return say(L().nothing);c.toBlob(b=>{const a=el('a',{href:URL.createObjectURL(b),download:'fornskrift-'+set.id+'.png'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say(L().saved)})};
+for(const id of ['latin','signs'])$(id).oninput=()=>{source=id;update()};
+$('lang').onchange=()=>{chosen.clear();showTexts();update()};
+$('set').onchange=e=>{set=SCRIPTS[e.target.value];chosen.clear();showSet();say(L().start);source='latin';update()};
+$('sep').onchange=()=>{if(source==='latin')update()};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.copy);if(!t.value)return;t.focus();t.select();document.execCommand('copy');say(L().copied)});
+document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{$('latin').value=$('signs').value='';source=b.dataset.clear;update();$(source).focus()});
+// Appearance: follows the computer until light or dark is chosen; the choice is remembered.
+const night=matchMedia('(prefers-color-scheme: dark)');
+function paint(){const t=$('theme').value;document.documentElement.classList.toggle('dark',t==='dark'||(t==='auto'&&night.matches))}
+try{$('theme').value=localStorage.getItem('fornskrift-theme')||'auto'}catch{}if(!$('theme').value)$('theme').value='auto';
+$('theme').onchange=()=>{try{localStorage.setItem('fornskrift-theme',$('theme').value)}catch{}paint()};night.onchange=paint;paint();
+$('lang').value=(navigator.language||'').startsWith('en')?'en':'sv';showTexts();
+</script></body></html>
